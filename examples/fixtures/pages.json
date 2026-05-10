@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://example.com/docs/gateway-safety",
+    "title": "Gateway Safety Fixture",
+    "tags": ["gateway", "safety", "mcp"]
+  },
+  {
+    "url": "https://example.com/docs/provider-fallback",
+    "title": "Provider Fallback Fixture",
+    "tags": ["provider", "fallback", "ops"]
+  }
+]

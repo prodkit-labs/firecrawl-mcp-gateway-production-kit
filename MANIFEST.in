@@ -1,0 +1,10 @@
+include README.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include SECURITY.md
+include LICENSE
+include .env.example
+recursive-include examples *.md *.py *.json *.jsonl
+recursive-include production *.md
+recursive-include scripts *.py
+recursive-include tests *.py

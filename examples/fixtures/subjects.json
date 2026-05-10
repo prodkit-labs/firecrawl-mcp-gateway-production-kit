@@ -1,0 +1,10 @@
+[
+  {
+    "subject_id": "local-developer",
+    "scopes": ["web:crawl", "web:search", "web:extract"]
+  },
+  {
+    "subject_id": "search-only",
+    "scopes": ["web:search"]
+  }
+]
