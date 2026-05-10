@@ -39,6 +39,17 @@ def test_gateway_crawls_allowed_url() -> None:
     assert web_gateway.audit.events[-1].outcome == "allowed"
 
 
+def test_gateway_lists_tool_metadata() -> None:
+    tools = gateway().list_tools()
+
+    assert {tool["name"] for tool in tools} == {
+        "crawl_url",
+        "search_web_fixture",
+        "extract_page",
+    }
+    assert all(tool["estimated_cost_units"] for tool in tools)
+
+
 def test_gateway_denies_missing_scope() -> None:
     result = gateway().call_tool(
         "crawl_url",

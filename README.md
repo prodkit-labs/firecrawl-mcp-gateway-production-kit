@@ -17,7 +17,7 @@ Ships today:
 
 - Local gateway dispatcher with `crawl_url`, `search_web_fixture`, and
   `extract_page`
-- FastAPI endpoints for token creation and tool calls
+- FastAPI endpoints for tool discovery, token creation, and tool calls
 - HMAC-signed local demo tokens
 - Per-tool scopes
 - Per-subject quotas and local estimated cost units
@@ -44,6 +44,12 @@ Run the FastAPI app:
 
 ```bash
 uvicorn prodkit_web_gateway.app:app --reload
+```
+
+List available tools:
+
+```bash
+curl -s http://127.0.0.1:8000/tools
 ```
 
 Create a local token:

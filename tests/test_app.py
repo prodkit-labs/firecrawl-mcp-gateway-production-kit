@@ -7,6 +7,10 @@ def test_fastapi_tool_path() -> None:
     client = TestClient(create_app())
 
     assert client.get("/healthz").json() == {"status": "ok"}
+    tools = client.get("/tools").json()["tools"]
+    assert tools[0]["name"] == "crawl_url"
+    assert tools[0]["estimated_cost_units"] == 3
+
     token = client.post(
         "/demo/token",
         json={"subject_id": "developer", "scopes": ["web:crawl"]},

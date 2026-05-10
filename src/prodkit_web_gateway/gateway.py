@@ -7,7 +7,7 @@ from .auth import AuthError, authenticate_local_token
 from .policy import BoundaryError
 from .providers import FailingProvider, FixtureProvider, ProviderError, choose_provider
 from .quotas import InMemoryQuotaStore, QuotaError
-from .scopes import ScopeError, require_scope
+from .scopes import ScopeError, list_tools, require_scope
 from .settings import Settings, get_settings
 
 
@@ -25,6 +25,9 @@ class WebGateway:
         self.audit = audit or AuditRecorder()
         self.provider = provider or FixtureProvider()
         self.fallback_provider = FixtureProvider()
+
+    def list_tools(self) -> list[dict[str, str | int]]:
+        return list_tools()
 
     def call_tool(
         self,
